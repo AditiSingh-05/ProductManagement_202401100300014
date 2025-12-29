@@ -1,0 +1,7 @@
+body {
+    background-image: url('/images/img.png'),
+                      linear-gradient(135deg, rgba(17,153,142,0.25) 0%, rgba(56,239,125,0.25) 100%);
+    background-size: cover, cover;
+    background-position: center, center;
+    background-attachment: fixed;
+}

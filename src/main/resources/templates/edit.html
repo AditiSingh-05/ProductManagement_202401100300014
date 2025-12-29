@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product</title>
+    <link rel="stylesheet" th:href="@{/css/edit-style.css}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="text"],
+        input[type="number"] {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        button, .back-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+        button {
+            background: #11998e;
+            color: white;
+        }
+        button:hover {
+            background: #0e8074;
+        }
+        .back-btn {
+            background: #95a5a6;
+            color: white;
+        }
+        .back-btn:hover {
+            background: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>✏️ Edit Product</h1>
+    <form th:action="@{/products/update}" method="post" th:object="${product}">
+        <input type="hidden" th:field="*{id}">
+
+        <label>Name:</label>
+        <input type="text" th:field="*{name}" required>
+
+        <label>Price:</label>
+        <input type="number" th:field="*{price}" required>
+
+        <div class="button-group">
+            <button type="submit">Update</button>
+            <a href="/products" class="back-btn">Cancel</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
+
